@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EroAutoCars</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- html2pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar Sticky Top -->
+    <nav class="navbar navbar-expand-lg sticky-top glass-navbar">
+        <div class="container">
+            <a class="navbar-brand text-white fw-bold" href="#">
+                <i class="fas fa-car-side me-2"></i> EROAUTOCARS
+            </a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 nav-pills" id="mainTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active text-white" id="vehiculos-tab" data-bs-toggle="tab"
+                            data-bs-target="#vehiculos" type="button" role="tab"
+                            onclick="app.filterCategory('vehiculos')">Vehículos</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link text-white" id="motos-tab" data-bs-toggle="tab" data-bs-target="#motos"
+                            type="button" role="tab" onclick="app.filterCategory('motos')">Motos</button>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2 rounded-pill" type="search" placeholder="Buscar modelo o marca..."
+                        aria-label="Search" id="searchInput" onkeyup="app.search()">
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="hero-banner">
+        <div class="hero-overlay d-flex flex-column justify-content-center align-items-center text-center">
+            <img src="assets/erologo.jpeg" alt="Logo Oficial" class="hero-logo">
+            <h1 class="hero-title mt-3">CATÁLOGO PREMIUM</h1>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row g-4" id="productsContainer">
+            <!-- Cards will be injected here -->
+        </div>
+    </main>
+
+    <!-- Floating Cart Button -->
+    <button class="cart-floating-btn" data-bs-toggle="modal" data-bs-target="#cartModal">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="badge bg-danger rounded-pill" id="cartBadge">0</span>
+    </button>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title"><i class="fas fa-shopping-cart me-2"></i> Carrito de Compras</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Imagen</th>
+                                    <th>Producto</th>
+                                    <th>Tipo</th>
+                                    <th>Precio</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartItems">
+                                <!-- Cart items injected here -->
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="3" class="text-end">Total:</th>
+                                    <th colspan="2" id="cartTotal">$0.00</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <hr class="my-4">
+                    <h5 class="mb-3 text-primary"><i class="fas fa-file-invoice me-2"></i> Datos de Facturación</h5>
+                    <form id="billingForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre del Cliente</label>
+                                <input type="text" class="form-control" id="customerName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Método de Pago</label>
+                                <select class="form-select" id="paymentMethod" required>
+                                    <option value="">Seleccione...</option>
+                                    <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+                                    <option value="Tarjeta de Crédito">Tarjeta de Crédito</option>
+                                    <option value="Efectivo">Efectivo</option>
+                                </select>
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label">Fecha Estimada de Entrega / Devolución</label>
+                                <input type="date" class="form-control" id="deliveryDate" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" onclick="app.generatePDF()"><i
+                            class="fas fa-print me-2"></i> Generar PDF y Pagar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rental Modal -->
+    <div class="modal fade" id="rentalModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Opciones de Alquiler</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="rentalProductId">
+                    <input type="hidden" id="rentalProductCategory">
+
+                    <div class="mb-3">
+                        <label class="form-label">Tipo de Alquiler</label>
+                        <select class="form-select" id="rentalType" onchange="app.calculateRental()">
+                            <option value="hora">Por Hora</option>
+                            <option value="dia">Por Día</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Cantidad (Horas o Días)</label>
+                        <input type="number" class="form-control" id="rentalQuantity" min="1" value="1"
+                            oninput="app.calculateRental()">
+                    </div>
+                    <div class="alert alert-info">
+                        <strong>Subtotal: </strong> <span id="rentalSubtotal">$0.00</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="app.confirmRental()">Agregar al
+                        Carrito</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body text-center p-0 position-relative">
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3"
+                        data-bs-dismiss="modal" aria-label="Close" style="z-index: 1050;"></button>
+                    <img id="modalExpandedImage" src="" class="img-fluid rounded shadow-lg" alt="Imagen Expandida">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        footer {
+            background: linear-gradient(135deg, #0a0a0a, #1c1c1c);
+            color: #fff;
+            padding: 50px 0 30px;
+            text-align: center;
+            margin-top: 20px;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        footer img.footer-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            margin-bottom: 20px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        footer img.footer-avatar:hover {
+            transform: scale(1.05);
+            border-color: #f8f9fa;
+        }
+
+        footer h4 {
+            font-weight: 800;
+            color: #00bfff;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        footer p.bio {
+            font-size: 16px;
+            color: #ddd;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+
+        .tech-stack {
+            display: inline-block;
+            background: rgba(0, 191, 255, 0.1);
+            color: #00bfff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 13px;
+            margin: 4px;
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .tech-stack:hover {
+            background: rgba(0, 191, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .tech-stack i {
+            margin-right: 6px;
+            font-size: 15px;
+        }
+
+        .keyword {
+            color: #00d2ff;
+            font-weight: bold;
+        }
+
+        .keyword-ai {
+            color: #ff007f;
+            font-weight: bold;
+        }
+
+        .social-icons-footer {
+            margin: 25px 0;
+        }
+
+        .social-icons-footer a {
+            color: #fff;
+            font-size: 24px;
+            margin: 0 12px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-icons-footer a:hover {
+            color: #00bfff;
+            transform: translateY(-5px) scale(1.1);
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+        }
+
+        .btn-youtube {
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .btn-youtube:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
+        }
+    </style>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <img src="assets/eroportada.jpeg" class="footer-avatar" alt="Erolaeny">
+            <h4>Erolaeny</h4>
+            <p class="bio">Desarrolladora web y móvil apasionada por la tecnología y la innovación. Especializada en
+                crear experiencias digitales únicas y funcionales, combinando diseño y programación para ofrecer
+                soluciones de alta calidad.</p>
+            <div class="mb-4">
+                <span class="tech-stack"><i class="fab fa-html5" style="color: #e34f26;"></i> HTML</span>
+                <span class="tech-stack"><i class="fab fa-css3-alt" style="color: #1572b6;"></i> CSS</span>
+                <span class="tech-stack"><i class="fab fa-js" style="color: #f7df1e;"></i> JS</span>
+                <span class="tech-stack"><i class="fas fa-code"></i> C#</span>
+                <span class="tech-stack"><i class="fab fa-microsoft"></i> .NET MAUI</span>
+                <span class="tech-stack"><i class="fas fa-database" style="color: #cc292b;"></i> SQL Server</span>
+                <span class="tech-stack"><i class="fas fa-file-excel" style="color: #1D6F42;"></i> Excel</span>
+            </div>
+
+            <div class="social-icons-footer">
+                <a href="https://www.youtube.com/@erolaenyjimeneznotengo02" target="_blank" title="YouTube"><i
+                        class="fab fa-youtube"></i></a>
+                <a href="https://github.com/erolaenyjimenez" target="_blank" title="GitHub"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://www.instagram.com/erolaenynotengo13/" target="_blank" title="Instagram"><i
+                        class="fab fa-instagram"></i></a>
+            </div>
+
+            <hr class="my-4" style="border-color:#333;">
+            <p class="mb-0" style="color: #888; font-size: 14px;">© 2026 Catálogo de Vehículos Premium | Arquitectura
+                por <span style="color: #ccc; font-weight: bold;">Daisy Erolaeny</span></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- App Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>

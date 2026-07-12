@@ -1,0 +1,583 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap');
+
+:root {
+    --primary: #7C3AED;
+    --primary-dark: #5B21B6;
+    --secondary: #A855F7;
+    --accent: #C084FC;
+    --light: #F5F3FF;
+    --dark: #2E1065;
+    --text: #312E81;
+    --shadow: rgba(124, 58, 237, .25);
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(180deg, #faf8ff, #f3edff, #ede4ff);
+    color: var(--text);
+}
+
+/*==========================
+        NAVBAR
+===========================*/
+
+.glass-navbar {
+    background: rgba(46, 16, 101, .82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+    z-index: 1030;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.glass-navbar .nav-link {
+    color: white !important;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 30px;
+    transition: .35s;
+}
+
+.glass-navbar .nav-link:hover,
+.glass-navbar .nav-link.active {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white !important;
+    box-shadow: 0 8px 20px var(--shadow);
+}
+
+/*==========================
+        HERO
+===========================*/
+
+.hero-banner {
+    background:
+        linear-gradient(rgba(46, 16, 101, .65), rgba(46, 16, 101, .65)),
+        url('https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center center/cover;
+    height: 60vh;
+    min-height: 400px;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+            rgba(91, 33, 182, .45),
+            rgba(168, 85, 247, .35));
+}
+
+.hero-logo {
+    width: 220px;
+    filter: drop-shadow(0 0 25px rgba(192, 132, 252, .9));
+    animation: fadeInDown 1s;
+}
+
+.hero-title {
+    color: white;
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 0 0 25px rgba(192, 132, 252, .8);
+    animation: fadeInUp 1s;
+}
+
+/*==========================
+        ANIMACIONES
+===========================*/
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*==========================
+        CARDS
+===========================*/
+
+.vehicle-card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 12px 35px rgba(124, 58, 237, .12);
+    transition: .45s;
+    position: relative;
+    height: 100%;
+}
+
+.vehicle-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg,
+            var(--primary),
+            var(--secondary),
+            var(--accent));
+}
+
+.vehicle-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 45px rgba(124, 58, 237, .30);
+}
+
+/*==========================
+        IMÁGENES DE LAS CARDS
+===========================*/
+
+.card-img-wrapper {
+    position: relative;
+    height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 15px;
+    background: linear-gradient(180deg, #faf5ff 0%, #f2e8ff 100%);
+    border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+}
+
+.card-img-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    transition: transform .45s ease;
+}
+
+.vehicle-card:hover .card-img-wrapper img {
+    transform: scale(1.05);
+}
+
+/* Logo de la marca */
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(255, 255, 255, .95);
+    padding: 6px;
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(124, 58, 237, .2);
+    z-index: 5;
+}
+
+/* Oferta */
+
+.offer-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: .8rem;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #7C3AED, #C084FC);
+    box-shadow: 0 8px 18px rgba(124, 58, 237, .35);
+    z-index: 5;
+}
+
+/*==========================
+        BADGES
+===========================*/
+
+.offer-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(135deg, #9333EA, #C026D3);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: .8rem;
+    box-shadow: 0 8px 18px rgba(168, 85, 247, .45);
+    z-index: 2;
+}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    background: white;
+    padding: 6px;
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(124, 58, 237, .20);
+    z-index: 2;
+}
+
+/*==========================
+        CARD BODY
+===========================*/
+
+.card-body {
+    padding: 22px;
+}
+
+.card-title {
+    color: var(--dark);
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.card-text {
+    color: #666;
+}
+
+.price-list {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+}
+
+.price-list li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #dcc8ff;
+}
+
+.price-list strong {
+    color: var(--primary-dark);
+}
+
+/*==========================
+      BOTON FLOTANTE
+===========================*/
+
+.cart-floating-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 24px;
+    background: linear-gradient(135deg,
+            var(--primary),
+            var(--secondary));
+    box-shadow: 0 12px 28px rgba(124, 58, 237, .45);
+    transition: .35s;
+    z-index: 1040;
+}
+
+.cart-floating-btn:hover {
+    transform: scale(1.12) rotate(10deg);
+    box-shadow: 0 18px 35px rgba(124, 58, 237, .6);
+}
+
+.cart-floating-btn .badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(20%, -20%);
+    font-size: 14px;
+    border: 3px solid white;
+    background: #EC4899;
+}
+
+/*==========================
+        MODALES
+===========================*/
+
+.modal-content {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(124, 58, 237, .35);
+}
+
+.modal-header {
+    background: linear-gradient(135deg,
+            var(--primary),
+            var(--secondary));
+    color: white;
+}
+
+.modal-footer {
+    background: #faf8ff;
+}
+
+#imageModal .modal-content {
+    background: transparent;
+    box-shadow: none;
+}
+
+#modalExpandedImage {
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+/*==========================
+        BOTONES
+===========================*/
+
+.btn-action {
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    padding: 12px 0;
+    transition: .3s;
+}
+
+/* Comprar */
+
+.btn-comprar {
+    color: white;
+    background: linear-gradient(135deg,
+            #7C3AED,
+            #A855F7);
+}
+
+.btn-comprar:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(124, 58, 237, .35);
+}
+
+/* Alquilar */
+
+.btn-alquilar {
+    color: white;
+    background: linear-gradient(135deg,
+            #9333EA,
+            #C026D3);
+}
+
+.btn-alquilar:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(192, 38, 211, .35);
+}
+
+/*==========================
+        SCROLLBAR
+===========================*/
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #efe7ff;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--primary), var(--secondary));
+    border-radius: 30px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/*==========================
+      TITULOS
+===========================*/
+
+.section-title {
+    color: var(--dark);
+    font-weight: 800;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 80%;
+    height: 5px;
+    border-radius: 20px;
+    background: linear-gradient(90deg,
+            var(--primary),
+            var(--accent));
+}
+
+/*==========================
+        CARRITO VIOLETA
+===========================*/
+
+#cartModal .modal-content {
+    border-radius: 20px;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 20px 50px rgba(124, 58, 237, .35);
+}
+
+/* Header del carrito */
+#cartModal .modal-header {
+    background: linear-gradient(135deg, #5B21B6, #A855F7);
+    color: white;
+    border-bottom: none;
+    padding: 20px;
+}
+
+#cartModal .modal-title {
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+#cartModal .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+
+/* Cuerpo */
+#cartModal .modal-body {
+    background: linear-gradient(180deg, #faf5ff, #f3e8ff);
+    padding: 20px;
+}
+
+
+/* Tabla del carrito */
+#cartModal table {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+#cartModal thead {
+    background: linear-gradient(135deg, #7C3AED, #A855F7);
+    color: white;
+}
+
+#cartModal thead th {
+    border: none;
+    font-weight: 700;
+}
+
+
+#cartModal tbody tr {
+    transition: .3s;
+}
+
+#cartModal tbody tr:hover {
+    background: #f5edff;
+}
+
+
+/* Imagen productos */
+#cartModal img {
+    border-radius: 10px !important;
+    box-shadow: 0 5px 12px rgba(124, 58, 237, .2);
+}
+
+
+/* Badge Venta */
+#cartModal .bg-success {
+    background: linear-gradient(135deg, #7C3AED, #A855F7) !important;
+}
+
+
+/* Badge Alquiler */
+#cartModal .bg-primary {
+    background: linear-gradient(135deg, #9333EA, #C026D3) !important;
+}
+
+
+/* Botón eliminar */
+#cartModal .btn-danger {
+    background: #E11D48;
+    border: none;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+#cartModal .btn-danger:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(225, 29, 72, .35);
+}
+
+
+/* Footer */
+#cartModal .modal-footer {
+    background: #faf5ff;
+    border-top: 1px solid rgba(124, 58, 237, .15);
+}
+
+
+/* Total */
+#cartTotal {
+    color: #5B21B6;
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+
+/* Botón cerrar/comprar */
+#cartModal .btn-primary {
+    background: linear-gradient(135deg, #7C3AED, #C084FC);
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    padding: 10px 25px;
+    transition: .3s;
+}
+
+#cartModal .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(124, 58, 237, .4);
+}
+
+
+/* Animación entrada */
+#cartModal .modal-dialog {
+    animation: cartOpen .35s ease;
+}
+
+@keyframes cartOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-40px) scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
